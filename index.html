@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <title>Calculator</title>
+    <style>
+        .calc{
+            position: relative;
+            background-color: aqua;
+            height: 90vh;
+            width: 30vw;
+            left: 30%;
+            border-radius: 15px;
+        }
+        .screen{
+            position: absolute;
+            width: 30vw;
+            height: 18vh;
+            background-color: blueviolet;
+            border-radius: 18px;
+            text-align: right;
+            font-size: x-large;
+            
+            
+            
+            
+            
+        }
+      
+        .number{
+            position: absolute;
+            background-color: brown;
+
+        }
+        button{
+            position: absolute;
+            height: 65px;
+            width: 65px;
+            background-color: chartreuse;
+            border-radius: 5px;
+            top: 130px;
+            left: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        
+            
+
+        }
+        button:hover{
+            background-color: blueviolet;
+        }
+        #one{
+            position: absolute;
+            left: 15px;
+            top: 170px;
+
+        }
+         #two{
+            position: absolute;
+            left: 95px;
+            top: 170px;
+
+        }
+         #three{
+            position: absolute;
+            left: 175px;
+            top: 170px;
+
+        }
+         #four{
+            position: absolute;
+            left: 15px;
+            top: 270px;
+
+        }
+         #five{
+            position: absolute;
+            left: 95px;
+            top: 270px;
+
+        }
+        #six{
+            position: absolute;
+            left: 175px;
+            top: 270px;
+            
+        }
+        #seven{
+            position: absolute;
+            left: 15px;
+            top: 370px;
+        }
+        #eight{
+            position: absolute;
+            left: 95px;
+            top: 370px;
+        }
+        #nine{
+            position: absolute;
+            left: 175px;
+            top: 370px;
+        }
+        #zero{
+            position: absolute;
+            left: 15px;
+            top: 460px;
+        }
+        .symbol{
+            position: relative;
+        }
+        .symbol button{
+            background-color: limegreen;
+            cursor: pointer;
+            transition: 0.3s;
+            
+            
+            
+        }
+       
+        
+        #add{
+            position: absolute;
+            left: 280px;
+            top: 170px;
+            
+        }
+        #add:hover{
+            background-color: brown;
+        }
+        #sub{
+            position: absolute;
+            left: 280px;
+            top: 270px;
+
+        }
+        #sub:hover{
+            background-color: brown;
+        }
+        #mul{
+            position: absolute;
+            left: 280px;
+            top: 370px;
+        }
+        #mul:hover{
+            background-color: brown;
+        }
+        #div{
+            position: absolute;
+            left: 280px;
+            top: 460px;
+        }
+        #div:hover{
+            background-color: brown;
+        }
+        #clear{
+            position: absolute;
+            top: 460px;
+            left: 95px;
+        }
+        #clear:hover{
+            background-color: brown;
+        }
+        #equal{
+            position: absolute;
+            top: 460px;
+            left: 175px;
+        }
+        #equal:hover{
+            background-color: brown;
+        }
+        
+       
+    </style>
+</head>
+<body>
+    <div class="calc">
+        <div class="screen" id="scr">
+            <h1 id="h1">0</h1>
+
+        </div>
+        <div class="number">
+            <button id="one">1</button>
+            <button id="two">2</button>
+            <button id="three">3</button>
+            <button id="four">4</button>
+            <button id="five">5</button>
+            <button id="six">6</button>
+            <button id="seven">7</button>
+            <button id="eight">8</button>
+            <button id="nine">9</button>
+            <button id="zero">0</button>
+        </div>
+        <div class="symbol" id="sym">
+            <button id="add">+</button>
+            <button id="sub">-</button>
+            <button id="mul">*</button>
+            <button id="div">/</button>
+            <button id="equal">=</button>
+            <button id="clear">X</button>
+        </div>
+
+    </div>
+    <script>
+    const screen = document.getElementById("h1");
+    const buttons = document.querySelectorAll("button");
+
+    let expression = "";
+
+    buttons.forEach(button => {
+        button.addEventListener("click", () => {
+            const value = button.textContent;
+
+            if (value === "X") {
+                expression = "";
+                screen.textContent = "0";
+                innerWidth=18
+                
+            } else if (value === "=") {
+                try {
+                    expression = eval(expression).toString();
+                    screen.textContent = expression;
+                } catch (error) {
+                    screen.textContent = "Error";
+                    expression = "";
+                }
+            } else {
+                expression += value;
+                screen.textContent = expression;
+            }
+        });
+    });
+</script>
+</body>
+</html>
